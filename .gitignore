@@ -49,3 +49,5 @@ replay_pid*
 .spring-boot-setup/
 build-logic/.gradle/
 build-logic/build/
+
+.env
