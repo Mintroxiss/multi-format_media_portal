@@ -1,0 +1,40 @@
+# Versions without explicit version references are managed by the Spring Boot BOM.
+[versions]
+java = "25"
+qualityRuntimeJava = "25"
+qualityErrorprone = "2.50.0"
+qualityNullaway = "0.13.8"
+qualityJspecify = "1.0.1"
+qualityCheckstyle = "14.0.0"
+qualityJacoco = "0.8.15"
+qualityPalantir = "2.97.0"
+qualitySpotlessPlugin = "8.10.3"
+qualityErrorpronePlugin = "5.1.1"
+springBoot = "4.2.1"
+springDependencyManagement = "1.1.7"
+springdocOpenapiStarterWebmvcUiVersion = "3.2.1"
+
+[libraries]
+qualityErrorproneCore = { module = "com.google.errorprone:error_prone_core", version.ref = "qualityErrorprone" }
+qualityNullaway = { module = "com.uber.nullaway:nullaway", version.ref = "qualityNullaway" }
+qualityJspecify = { module = "org.jspecify:jspecify", version.ref = "qualityJspecify" }
+qualityErrorpronePluginMarker = { module = "net.ltgt.errorprone:net.ltgt.errorprone.gradle.plugin", version.ref = "qualityErrorpronePlugin" }
+qualitySpotlessPluginMarker = { module = "com.diffplug.spotless:com.diffplug.spotless.gradle.plugin", version.ref = "qualitySpotlessPlugin" }
+springBootStarterDataJpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
+springBootStarterFlyway = { module = "org.springframework.boot:spring-boot-starter-flyway" }
+springBootStarterWebmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
+flywayDatabasePostgresql = { module = "org.flywaydb:flyway-database-postgresql" }
+springdocOpenapiStarterWebmvcUi = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdocOpenapiStarterWebmvcUiVersion" }
+lombok = { module = "org.projectlombok:lombok" }
+postgresql = { module = "org.postgresql:postgresql" }
+springBootStarterDataJpaTest = { module = "org.springframework.boot:spring-boot-starter-data-jpa-test" }
+springBootStarterFlywayTest = { module = "org.springframework.boot:spring-boot-starter-flyway-test" }
+springBootStarterWebmvcTest = { module = "org.springframework.boot:spring-boot-starter-webmvc-test" }
+springBootTestcontainers = { module = "org.springframework.boot:spring-boot-testcontainers" }
+testcontainersJunitJupiter = { module = "org.testcontainers:testcontainers-junit-jupiter" }
+testcontainersPostgresql = { module = "org.testcontainers:testcontainers-postgresql" }
+junitPlatformLauncher = { module = "org.junit.platform:junit-platform-launcher" }
+
+[plugins]
+springBoot = { id = "org.springframework.boot", version.ref = "springBoot" }
+springDependencyManagement = { id = "io.spring.dependency-management", version.ref = "springDependencyManagement" }

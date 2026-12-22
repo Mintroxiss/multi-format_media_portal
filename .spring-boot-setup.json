@@ -1,0 +1,17 @@
+{
+  "ci": true,
+  "installer": "0.2.1",
+  "java_mode": "release",
+  "managed": {
+    ".github/workflows/java-quality.yml": "5e02cc02b1ee8061674ed9d357adda92c4832e2996611f87a78b3578ee51e559",
+    "README-DEV.md": "7eba8668c2a04860d3d03d1b828d05831e7b6622ae9795857d6ce2ca707c690d",
+    "build-logic/build.gradle.kts": "ed5030d992915e3e261ca6ea76825301eba17578907dda43cd2e70857d54c095",
+    "build-logic/settings.gradle.kts": "8f4b0e049f8c0716556e5ce45ba7667725db527cab484ec740b81ee3e92aed8a",
+    "build-logic/src/main/kotlin/java-formatting.gradle.kts": "d3f82fc3e8013873a15f103d88b79e02c6cd3c5f87edbac7bde6bc1474dd8b83",
+    "build-logic/src/main/kotlin/java-quality.gradle.kts": "3e60328fb5e91f61acc1e34512c2bdb0823b2ad33798ee9c680368b8a849a694",
+    "build-logic/src/main/kotlin/java-testing.gradle.kts": "9e837dab95bc194ec16c6c77c71d24988d5e59042abdead088135969ebd6c7d3",
+    "config/checkstyle/checkstyle.xml": "4df449349b30223ff43f8e98c4ffe93933b80575de9d330544d2a94b7bcfc844",
+    "config/checkstyle/suppressions.xml": "70891f40a62af95eb38cd49a7bca63365ca2948358222cb998a13856c526e828"
+  },
+  "schema": 1
+}
