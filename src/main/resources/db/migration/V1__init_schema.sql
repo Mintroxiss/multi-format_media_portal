@@ -3,7 +3,7 @@ create table articles (
     title        varchar(255) not null,
     author       varchar(150) not null,
     created_at   timestamptz not null default current_timestamp,
-    published_at timestamptz not null,
+    published_at timestamptz,
     text         text not null check (char_length(text) between 1 and 100000)
 );
 
@@ -12,7 +12,7 @@ create table videos (
     title            varchar(255) not null,
     author           varchar(150) not null,
     created_at       timestamptz not null default current_timestamp,
-    published_at     timestamptz not null,
+    published_at     timestamptz,
     url              varchar(2048) not null,
     duration_seconds integer not null check (duration_seconds > 0)
 );
@@ -22,7 +22,7 @@ create table podcasts (
     title        varchar(255) not null,
     author       varchar(150) not null,
     created_at   timestamptz not null default current_timestamp,
-    published_at timestamptz not null
+    published_at timestamptz
 );
 
 create table episodes (

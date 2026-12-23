@@ -35,6 +35,6 @@ public abstract class Content {
     @Setter(AccessLevel.NONE)
     private Instant createdAt;
 
-    @Column(nullable = false, name = "published_at")
+    @Column(name = "published_at")
     private Instant publishedAt;
 }
