@@ -7,7 +7,9 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import ru.mintroxiss.media_portal.common.entity.Content;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import ru.mintroxiss.media_portal.common.Content;
 
 import java.time.Instant;
 
@@ -21,6 +23,20 @@ class Article extends Content {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String text;
 
-    @Column(name = "published_at")
-    private Instant publishedAt;
+    public Article(
+        @Nullable Long id,
+        String title,
+        String author,
+        @Nullable Instant createdAt,
+        @Nullable Instant publishedAt,
+        String text
+    ) {
+        super(id, title, author, createdAt, publishedAt);
+        this.text = text;
+    }
+
+    public Article(@NonNull String title, @NonNull String author, String text) {
+        super(title, author);
+        this.text = text;
+    }
 }

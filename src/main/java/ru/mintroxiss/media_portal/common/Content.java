@@ -1,4 +1,4 @@
-package ru.mintroxiss.media_portal.common.entity;
+package ru.mintroxiss.media_portal.common;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
@@ -6,10 +6,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 
@@ -17,24 +21,28 @@ import java.time.Instant;
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
+@RequiredArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract class Content {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter(AccessLevel.NONE)
-    private Long id;
+    private @Nullable Long id;
 
-    @Column(nullable = false, length = 255)
+    @NonNull
+    @Column(nullable = false, length = ContentConstraints.TITLE_MAX_LENGTH)
     private String title;
 
-    @Column(nullable = false, length = 150)
+    @NonNull
+    @Column(nullable = false, length = ContentConstraints.AUTHOR_MAX_LENGTH)
     private String author;
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     @Setter(AccessLevel.NONE)
-    private Instant createdAt;
+    private @Nullable Instant createdAt;
 
     @Column(name = "published_at")
-    private Instant publishedAt;
+    private @Nullable Instant publishedAt;
 }
