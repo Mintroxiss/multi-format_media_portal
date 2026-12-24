@@ -16,7 +16,7 @@ import java.time.Instant;
 public class ArticleDto extends ContentDto {
 
     @Schema(example = "Виртуальная машина Java загружает классы и выполняет байткод.")
-    String text;
+    private String text;
 
     public ArticleDto(
         @Nullable Long id,

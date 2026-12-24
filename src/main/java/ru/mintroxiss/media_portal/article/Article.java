@@ -23,7 +23,7 @@ class Article extends Content {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String text;
 
-    public Article(
+    Article(
         @Nullable Long id,
         String title,
         String author,
@@ -35,7 +35,7 @@ class Article extends Content {
         this.text = text;
     }
 
-    public Article(@NonNull String title, @NonNull String author, String text) {
+    Article(@NonNull String title, @NonNull String author, String text) {
         super(title, author);
         this.text = text;
     }
