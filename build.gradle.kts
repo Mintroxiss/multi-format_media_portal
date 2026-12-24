@@ -42,3 +42,12 @@ dependencies {
 tasks.withType<Test> {
 	useJUnitPlatform()
 }
+
+tasks.register("resolveBuildDependencies") {
+    val classpaths = listOf("compileClasspath", "runtimeClasspath", "annotationProcessor")
+        .map { configurations.getByName(it) }
+
+    doLast {
+        classpaths.forEach { it.resolve() }
+    }
+}
