@@ -4,6 +4,5 @@ public final class EpisodeConstraints {
 
     public static final int URL_MAX_LENGTH = 2048;
 
-    private EpisodeConstraints() {
-    }
+    private EpisodeConstraints() {}
 }

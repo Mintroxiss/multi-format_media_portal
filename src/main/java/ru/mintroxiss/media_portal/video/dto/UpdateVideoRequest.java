@@ -10,22 +10,18 @@ import ru.mintroxiss.media_portal.common.validation.NullOrNotBlank;
 
 @Schema(example = "{\"durationSeconds\": 925}")
 public record UpdateVideoRequest(
-    @Schema(example = "Как работает JVM")
-    @NullOrNotBlank
-    @Size(max = ContentConstraints.TITLE_MAX_LENGTH)
-    @Nullable String title,
+        @Schema(example = "Как работает JVM") @NullOrNotBlank @Size(max = ContentConstraints.TITLE_MAX_LENGTH) @Nullable
+        String title,
 
-    @Schema(example = "Анна Смирнова")
-    @NullOrNotBlank
-    @Size(max = ContentConstraints.AUTHOR_MAX_LENGTH)
-    @Nullable String author,
+        @Schema(example = "Анна Смирнова") @NullOrNotBlank @Size(max = ContentConstraints.AUTHOR_MAX_LENGTH) @Nullable
+        String author,
 
-    @Schema(description = "URL видео", format = "uri", example = "https://example.com/videos/jvm.mp4")
-    @URL
-    @NullOrNotBlank
-    @Size(max = VideoConstraints.URL_MAX_LENGTH)
-    @Nullable String url,
+        @Schema(description = "URL видео", format = "uri", example = "https://example.com/videos/jvm.mp4")
+        @URL
+        @NullOrNotBlank
+        @Size(max = VideoConstraints.URL_MAX_LENGTH)
+        @Nullable
+        String url,
 
-    @Schema(description = "Длительность в секундах", example = "900")
-    @Positive @Nullable Integer durationSeconds) {
-}
+        @Schema(description = "Длительность в секундах", example = "900") @Positive @Nullable
+        Integer durationSeconds) {}

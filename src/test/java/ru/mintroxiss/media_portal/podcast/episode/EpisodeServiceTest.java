@@ -59,12 +59,10 @@ class EpisodeServiceTest {
     @Test
     @DisplayName("Если подкаст отсутствует, сервис не пытается сохранить эпизод")
     void missingPodcastPreventsEpisodeCreation() {
-        when(podcastService.findPodcast(PODCAST_ID))
-                .thenThrow(new ResourceNotFoundException("Podcast", PODCAST_ID));
+        when(podcastService.findPodcast(PODCAST_ID)).thenThrow(new ResourceNotFoundException("Podcast", PODCAST_ID));
         EpisodeDto request = EpisodeDto.of(1, "Байткод", URL, 600);
 
-        assertThatThrownBy(() -> service.create(PODCAST_ID, request))
-                .isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> service.create(PODCAST_ID, request)).isInstanceOf(ResourceNotFoundException.class);
 
         verifyNoInteractions(repository);
     }

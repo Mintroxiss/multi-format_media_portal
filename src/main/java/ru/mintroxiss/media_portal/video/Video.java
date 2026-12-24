@@ -3,6 +3,7 @@ package ru.mintroxiss.media_portal.video;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,8 +12,6 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import ru.mintroxiss.media_portal.common.Content;
 import ru.mintroxiss.media_portal.video.dto.VideoConstraints;
-
-import java.time.Instant;
 
 @Entity
 @Table(name = "videos")
@@ -28,13 +27,13 @@ class Video extends Content {
     private int durationSeconds;
 
     Video(
-        @Nullable Long id,
-        @NonNull String title,
-        @NonNull String author,
-        @Nullable Instant createdAt,
-        @Nullable Instant publishedAt,
-        String url,
-        int durationSeconds) {
+            @Nullable Long id,
+            @NonNull String title,
+            @NonNull String author,
+            @Nullable Instant createdAt,
+            @Nullable Instant publishedAt,
+            String url,
+            int durationSeconds) {
         super(id, title, author, createdAt, publishedAt);
         this.url = url;
         this.durationSeconds = durationSeconds;

@@ -5,14 +5,13 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import ru.mintroxiss.media_portal.common.openapi.ApiErrors;
 import ru.mintroxiss.media_portal.video.dto.CreateVideoRequest;
 import ru.mintroxiss.media_portal.video.dto.UpdateVideoRequest;
 import ru.mintroxiss.media_portal.video.dto.VideoDto;
-
-import java.util.List;
 
 @Tag(name = "Видео", description = "Видеозаписи с URL и длительностью в секундах")
 @ApiErrors.ServerError
@@ -28,9 +27,9 @@ interface VideoApi {
     @ApiResponse(responseCode = "200", description = "Список видео")
     @ApiErrors.InvalidParameter
     List<VideoDto> findAll(
-        @Parameter(description = "true — опубликованные, false — черновики. Без фильтра возвращаются все записи.")
-        @Nullable Boolean published
-    );
+            @Parameter(description = "true — опубликованные, false — черновики. Без фильтра возвращаются все записи.")
+                    @Nullable
+                    Boolean published);
 
     @Operation(operationId = "createVideo", summary = "Создать черновик видео")
     @ApiResponse(responseCode = "201", description = "Видео создано")
@@ -47,16 +46,12 @@ interface VideoApi {
     @ApiResponse(responseCode = "200", description = "Видео обновлено")
     @ApiErrors.InvalidRequest
     @ApiErrors.NotFound
-    VideoDto update(
-        @Parameter(description = "Идентификатор видео", example = "1") Long id,
-        UpdateVideoRequest request
-    );
+    VideoDto update(@Parameter(description = "Идентификатор видео", example = "1") Long id, UpdateVideoRequest request);
 
     @Operation(
-        operationId = "publishVideo",
-        summary = "Опубликовать видео",
-        description = "При повторном запросе дата публикации сохраняется."
-    )
+            operationId = "publishVideo",
+            summary = "Опубликовать видео",
+            description = "При повторном запросе дата публикации сохраняется.")
     @ApiResponse(responseCode = "200", description = "Видео с датой публикации")
     @ApiErrors.InvalidParameter
     @ApiErrors.NotFound

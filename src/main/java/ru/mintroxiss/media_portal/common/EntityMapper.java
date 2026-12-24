@@ -1,8 +1,7 @@
 package ru.mintroxiss.media_portal.common;
 
-import org.jspecify.annotations.NullMarked;
-
 import java.util.List;
+import org.jspecify.annotations.NullMarked;
 
 @NullMarked
 public interface EntityMapper<E, D> {

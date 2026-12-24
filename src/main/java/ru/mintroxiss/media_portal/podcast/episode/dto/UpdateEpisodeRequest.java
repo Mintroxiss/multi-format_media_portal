@@ -10,24 +10,21 @@ import ru.mintroxiss.media_portal.common.validation.NullOrNotBlank;
 
 @Schema(example = "{\"url\": \"https://example.com/audio/gc-remastered.mp3\"}")
 public record UpdateEpisodeRequest(
+        @Schema(description = "Номер эпизода в подкасте", example = "3") @Positive @Nullable
+        Integer number,
 
-    @Schema(description = "Номер эпизода в подкасте", example = "3")
-    @Positive
-    @Nullable Integer number,
+        @Schema(example = "Как работает сборщик мусора")
+        @NullOrNotBlank
+        @Size(max = ContentConstraints.TITLE_MAX_LENGTH)
+        @Nullable
+        String title,
 
-    @Schema(example = "Как работает сборщик мусора")
-    @NullOrNotBlank
-    @Size(max = ContentConstraints.TITLE_MAX_LENGTH)
-    @Nullable String title,
+        @Schema(description = "URL аудиофайла", format = "uri", example = "https://example.com/audio/gc.mp3")
+        @URL
+        @NullOrNotBlank
+        @Size(max = EpisodeConstraints.URL_MAX_LENGTH)
+        @Nullable
+        String url,
 
-    @Schema(description = "URL аудиофайла", format = "uri", example = "https://example.com/audio/gc.mp3")
-    @URL
-    @NullOrNotBlank
-    @Size(max = EpisodeConstraints.URL_MAX_LENGTH)
-    @Nullable String url,
-
-    @Schema(description = "Длительность в секундах", example = "1800")
-    @Positive
-    @Nullable Integer durationSeconds
-) {
-}
+        @Schema(description = "Длительность в секундах", example = "1800") @Positive @Nullable
+        Integer durationSeconds) {}

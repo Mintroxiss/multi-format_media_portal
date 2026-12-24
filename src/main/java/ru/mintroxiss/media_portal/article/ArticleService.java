@@ -1,5 +1,8 @@
 package ru.mintroxiss.media_portal.article;
 
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -8,10 +11,6 @@ import ru.mintroxiss.media_portal.article.dto.ArticleDto;
 import ru.mintroxiss.media_portal.article.dto.UpdateArticleRequest;
 import ru.mintroxiss.media_portal.common.exception.ResourceNotFoundException;
 import ru.mintroxiss.media_portal.common.service.ContentService;
-
-import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
 
 @Service
 @Transactional

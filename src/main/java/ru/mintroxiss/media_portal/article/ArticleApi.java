@@ -5,14 +5,13 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import ru.mintroxiss.media_portal.article.dto.ArticleDto;
 import ru.mintroxiss.media_portal.article.dto.CreateArticleRequest;
 import ru.mintroxiss.media_portal.article.dto.UpdateArticleRequest;
 import ru.mintroxiss.media_portal.common.openapi.ApiErrors;
-
-import java.util.List;
 
 @Tag(name = "Статьи", description = "Публикация и редактирование статей")
 @ApiErrors.ServerError
@@ -28,9 +27,9 @@ interface ArticleApi {
     @ApiResponse(responseCode = "200", description = "Список статей")
     @ApiErrors.InvalidParameter
     List<ArticleDto> findAll(
-        @Parameter(description = "true — опубликованные, false — черновики. Без фильтра возвращаются все записи.")
-        @Nullable Boolean published
-    );
+            @Parameter(description = "true — опубликованные, false — черновики. Без фильтра возвращаются все записи.")
+                    @Nullable
+                    Boolean published);
 
     @Operation(operationId = "createArticle", summary = "Создать черновик статьи")
     @ApiResponse(responseCode = "201", description = "Статья создана")
@@ -48,15 +47,12 @@ interface ArticleApi {
     @ApiErrors.InvalidRequest
     @ApiErrors.NotFound
     ArticleDto update(
-        @Parameter(description = "Идентификатор статьи", example = "1") Long id,
-        UpdateArticleRequest request
-    );
+            @Parameter(description = "Идентификатор статьи", example = "1") Long id, UpdateArticleRequest request);
 
     @Operation(
-        operationId = "publishArticle",
-        summary = "Опубликовать статью",
-        description = "При повторном запросе дата публикации сохраняется."
-    )
+            operationId = "publishArticle",
+            summary = "Опубликовать статью",
+            description = "При повторном запросе дата публикации сохраняется.")
     @ApiResponse(responseCode = "200", description = "Статья с датой публикации")
     @ApiErrors.InvalidParameter
     @ApiErrors.NotFound

@@ -12,8 +12,5 @@ import ru.mintroxiss.media_portal.config.MapperConfiguration;
 interface ArticleMapper extends EntityMapper<Article, ArticleDto> {
 
     @Mapping(target = "publishedAt", ignore = true)
-    void updateEntity(
-        UpdateArticleRequest request,
-        @MappingTarget Article article
-    );
+    void updateEntity(UpdateArticleRequest request, @MappingTarget Article article);
 }

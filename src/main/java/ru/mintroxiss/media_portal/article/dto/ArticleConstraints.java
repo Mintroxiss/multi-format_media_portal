@@ -6,6 +6,5 @@ final class ArticleConstraints {
 
     static final int TEXT_MAX_LENGTH = 100_000;
 
-    private ArticleConstraints() {
-    }
+    private ArticleConstraints() {}
 }

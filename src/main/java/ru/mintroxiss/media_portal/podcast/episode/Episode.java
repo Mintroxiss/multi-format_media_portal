@@ -9,6 +9,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,8 +19,6 @@ import org.jspecify.annotations.Nullable;
 import ru.mintroxiss.media_portal.common.ContentConstraints;
 import ru.mintroxiss.media_portal.podcast.Podcast;
 import ru.mintroxiss.media_portal.podcast.episode.dto.EpisodeConstraints;
-
-import java.time.Instant;
 
 @Entity
 @Table(name = "episodes")

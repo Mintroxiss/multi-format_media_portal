@@ -19,8 +19,5 @@ interface PodcastMapper extends EntityMapper<Podcast, PodcastDto> {
 
     @Mapping(target = "publishedAt", ignore = true)
     @Mapping(target = "episodes", ignore = true)
-    void updateEntity(
-        UpdatePodcastRequest request,
-        @MappingTarget Podcast podcast
-    );
+    void updateEntity(UpdatePodcastRequest request, @MappingTarget Podcast podcast);
 }

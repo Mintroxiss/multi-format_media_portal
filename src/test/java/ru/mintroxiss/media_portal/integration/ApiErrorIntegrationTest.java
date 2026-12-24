@@ -43,7 +43,9 @@ class ApiErrorIntegrationTest extends ApiIntegrationTest {
                 .andExpect(jsonPath("$.errors.durationSeconds").isNotEmpty())
                 .andExpect(jsonPath("$.errors.author").doesNotExist());
 
-        mvc.perform(get(VIDEOS)).andExpect(status().isOk()).andExpect(jsonPath("$").isEmpty());
+        mvc.perform(get(VIDEOS))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
     }
 
     @Test

@@ -1,6 +1,7 @@
 package ru.mintroxiss.media_portal.article;
 
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
@@ -20,8 +21,6 @@ import ru.mintroxiss.media_portal.article.dto.CreateArticleRequest;
 import ru.mintroxiss.media_portal.article.dto.UpdateArticleRequest;
 import ru.mintroxiss.media_portal.common.exception.ResourceNotFoundException;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/v1/content/articles")
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
@@ -32,8 +31,7 @@ class ArticleController implements ArticleApi {
     @Override
     @GetMapping("/{id}")
     public ArticleDto find(@PathVariable Long id) {
-        return service.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Article", id));
+        return service.findById(id).orElseThrow(() -> new ResourceNotFoundException("Article", id));
     }
 
     @Override
@@ -43,22 +41,15 @@ class ArticleController implements ArticleApi {
             return service.findAll();
         }
 
-        return published ?
-            service.findAllPublished() :
-            service.findAllUnpublished();
+        return published ? service.findAllPublished() : service.findAllUnpublished();
     }
 
     @Override
     @PostMapping
     public ResponseEntity<ArticleDto> create(@Valid @RequestBody CreateArticleRequest request) {
-        ArticleDto dto = ArticleDto.of(
-            request.title(),
-            request.author(),
-            request.text()
-        );
+        ArticleDto dto = ArticleDto.of(request.title(), request.author(), request.text());
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-            .body(service.create(dto));
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @Override

@@ -1,6 +1,7 @@
 package ru.mintroxiss.media_portal.video;
 
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
@@ -20,8 +21,6 @@ import ru.mintroxiss.media_portal.video.dto.CreateVideoRequest;
 import ru.mintroxiss.media_portal.video.dto.UpdateVideoRequest;
 import ru.mintroxiss.media_portal.video.dto.VideoDto;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/v1/content/videos")
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
@@ -32,8 +31,7 @@ class VideoController implements VideoApi {
     @Override
     @GetMapping("/{id}")
     public VideoDto find(@PathVariable Long id) {
-        return service.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Video", id));
+        return service.findById(id).orElseThrow(() -> new ResourceNotFoundException("Video", id));
     }
 
     @Override
@@ -43,8 +41,7 @@ class VideoController implements VideoApi {
             return service.findAll();
         }
 
-        return published ? service.findAllPublished() :
-            service.findAllUnpublished();
+        return published ? service.findAllPublished() : service.findAllUnpublished();
     }
 
     @Override

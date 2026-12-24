@@ -6,6 +6,5 @@ public final class ContentConstraints {
 
     public static final int AUTHOR_MAX_LENGTH = 150;
 
-    private ContentConstraints() {
-    }
+    private ContentConstraints() {}
 }

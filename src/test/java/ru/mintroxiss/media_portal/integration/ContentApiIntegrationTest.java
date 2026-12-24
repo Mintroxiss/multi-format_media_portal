@@ -46,11 +46,15 @@ class ContentApiIntegrationTest extends ApiIntegrationTest {
         long id = create(path, json);
         String item = path + "/" + id;
 
-        mvc.perform(delete(item)).andExpect(status().isNoContent()).andExpect(content().string(""));
+        mvc.perform(delete(item))
+                .andExpect(status().isNoContent())
+                .andExpect(content().string(""));
 
         expectProblem(get(item), NOT_FOUND);
         expectProblem(delete(item), NOT_FOUND);
-        mvc.perform(get(path)).andExpect(status().isOk()).andExpect(jsonPath("$").isEmpty());
+        mvc.perform(get(path))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
     }
 
     @ParameterizedTest(name = "{0}")
@@ -64,7 +68,9 @@ class ContentApiIntegrationTest extends ApiIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.publishedAt").isNotEmpty());
 
-        mvc.perform(get(path)).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(2));
+        mvc.perform(get(path))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2));
         mvc.perform(get(path).param("published", "true"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
@@ -115,8 +121,7 @@ class ContentApiIntegrationTest extends ApiIntegrationTest {
                 .andExpect(jsonPath("$.publishedAt").value(publishedAt));
         mvc.perform(patch(item).contentType(APPLICATION_JSON).content("""
                 {"title":"Новое название","author":null}
-                """))
-                .andExpect(status().isOk());
+                """)).andExpect(status().isOk());
 
         mvc.perform(get(item))
                 .andExpect(status().isOk())
@@ -132,8 +137,7 @@ class ContentApiIntegrationTest extends ApiIntegrationTest {
 
         mvc.perform(patch(article).contentType(APPLICATION_JSON).content("""
                 {"text":"Новая редакция"}
-                """))
-                .andExpect(status().isOk());
+                """)).andExpect(status().isOk());
 
         mvc.perform(get(article))
                 .andExpect(status().isOk())

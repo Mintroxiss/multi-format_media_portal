@@ -36,8 +36,7 @@ class EpisodeApiIntegrationTest extends ApiIntegrationTest {
 
         mvc.perform(patch(podcast).contentType(APPLICATION_JSON).content("""
                 {"title":"Новое название подкаста"}
-                """))
-                .andExpect(status().isOk());
+                """)).andExpect(status().isOk());
 
         mvc.perform(get(episodes))
                 .andExpect(status().isOk())
@@ -124,7 +123,9 @@ class EpisodeApiIntegrationTest extends ApiIntegrationTest {
         expectProblem(patch(foreignItem).contentType(APPLICATION_JSON).content(episode(2)), NOT_FOUND);
         expectProblem(delete(foreignItem), NOT_FOUND);
 
-        mvc.perform(get(owner + "/" + id)).andExpect(status().isOk()).andExpect(content().json(episode(1)));
+        mvc.perform(get(owner + "/" + id))
+                .andExpect(status().isOk())
+                .andExpect(content().json(episode(1)));
     }
 
     @Test

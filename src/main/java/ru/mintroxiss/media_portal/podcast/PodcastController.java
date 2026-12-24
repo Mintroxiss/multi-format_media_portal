@@ -1,6 +1,7 @@
 package ru.mintroxiss.media_portal.podcast;
 
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
@@ -20,8 +21,6 @@ import ru.mintroxiss.media_portal.podcast.dto.CreatePodcastRequest;
 import ru.mintroxiss.media_portal.podcast.dto.PodcastDto;
 import ru.mintroxiss.media_portal.podcast.dto.UpdatePodcastRequest;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/v1/content/podcasts")
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
@@ -32,8 +31,7 @@ class PodcastController implements PodcastApi {
     @Override
     @GetMapping("/{id}")
     public PodcastDto find(@PathVariable Long id) {
-        return service.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Podcast", id));
+        return service.findById(id).orElseThrow(() -> new ResourceNotFoundException("Podcast", id));
     }
 
     @Override
@@ -43,9 +41,7 @@ class PodcastController implements PodcastApi {
             return service.findAll();
         }
 
-        return published ?
-            service.findAllPublished() :
-            service.findAllUnpublished();
+        return published ? service.findAllPublished() : service.findAllUnpublished();
     }
 
     @Override
@@ -53,8 +49,7 @@ class PodcastController implements PodcastApi {
     public ResponseEntity<PodcastDto> create(@Valid @RequestBody CreatePodcastRequest request) {
         PodcastDto dto = PodcastDto.of(request.title(), request.author());
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-            .body(service.create(dto));
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @Override

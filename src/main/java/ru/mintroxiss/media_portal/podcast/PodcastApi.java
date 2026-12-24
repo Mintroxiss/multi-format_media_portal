@@ -5,14 +5,13 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import ru.mintroxiss.media_portal.common.openapi.ApiErrors;
 import ru.mintroxiss.media_portal.podcast.dto.CreatePodcastRequest;
 import ru.mintroxiss.media_portal.podcast.dto.PodcastDto;
 import ru.mintroxiss.media_portal.podcast.dto.UpdatePodcastRequest;
-
-import java.util.List;
 
 @Tag(name = "Подкасты", description = "Данные подкастов. Список эпизодов доступен в разделе «Эпизоды».")
 @ApiErrors.ServerError
@@ -28,9 +27,9 @@ interface PodcastApi {
     @ApiResponse(responseCode = "200", description = "Список подкастов")
     @ApiErrors.InvalidParameter
     List<PodcastDto> findAll(
-        @Parameter(description = "true — опубликованные, false — черновики. Без фильтра возвращаются все записи.")
-        @Nullable Boolean published
-    );
+            @Parameter(description = "true — опубликованные, false — черновики. Без фильтра возвращаются все записи.")
+                    @Nullable
+                    Boolean published);
 
     @Operation(operationId = "createPodcast", summary = "Создать черновик подкаста")
     @ApiResponse(responseCode = "201", description = "Подкаст создан")
@@ -48,15 +47,12 @@ interface PodcastApi {
     @ApiErrors.InvalidRequest
     @ApiErrors.NotFound
     PodcastDto update(
-        @Parameter(description = "Идентификатор подкаста", example = "1") Long id,
-        UpdatePodcastRequest request
-    );
+            @Parameter(description = "Идентификатор подкаста", example = "1") Long id, UpdatePodcastRequest request);
 
     @Operation(
-        operationId = "publishPodcast",
-        summary = "Опубликовать подкаст",
-        description = "При повторном запросе дата публикации сохраняется."
-    )
+            operationId = "publishPodcast",
+            summary = "Опубликовать подкаст",
+            description = "При повторном запросе дата публикации сохраняется.")
     @ApiResponse(responseCode = "200", description = "Подкаст с датой публикации")
     @ApiErrors.InvalidParameter
     @ApiErrors.NotFound

@@ -1,6 +1,7 @@
 package ru.mintroxiss.media_portal.podcast.episode;
 
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,8 +18,6 @@ import ru.mintroxiss.media_portal.common.exception.ResourceNotFoundException;
 import ru.mintroxiss.media_portal.podcast.episode.dto.CreateEpisodeRequest;
 import ru.mintroxiss.media_portal.podcast.episode.dto.EpisodeDto;
 import ru.mintroxiss.media_portal.podcast.episode.dto.UpdateEpisodeRequest;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/content/podcasts/{podcastId}/episodes")
@@ -37,33 +36,24 @@ class EpisodeController implements EpisodeApi {
     @GetMapping("/{episodeId}")
     public EpisodeDto find(@PathVariable Long podcastId, @PathVariable Long episodeId) {
         return service.findById(podcastId, episodeId)
-            .orElseThrow(() -> new ResourceNotFoundException("Episode", episodeId));
+                .orElseThrow(() -> new ResourceNotFoundException("Episode", episodeId));
     }
 
     @Override
     @PostMapping
     public ResponseEntity<EpisodeDto> create(
-        @PathVariable Long podcastId,
-        @Valid @RequestBody CreateEpisodeRequest request
-    ) {
-        EpisodeDto dto = EpisodeDto.of(
-            request.number(),
-            request.title(),
-            request.url(),
-            request.durationSeconds()
-        );
+            @PathVariable Long podcastId, @Valid @RequestBody CreateEpisodeRequest request) {
+        EpisodeDto dto = EpisodeDto.of(request.number(), request.title(), request.url(), request.durationSeconds());
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-            .body(service.create(podcastId, dto));
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(podcastId, dto));
     }
 
     @Override
     @PatchMapping("/{episodeId}")
     public EpisodeDto update(
-        @PathVariable Long podcastId,
-        @PathVariable Long episodeId,
-        @Valid @RequestBody UpdateEpisodeRequest request
-    ) {
+            @PathVariable Long podcastId,
+            @PathVariable Long episodeId,
+            @Valid @RequestBody UpdateEpisodeRequest request) {
         return service.update(podcastId, episodeId, request);
     }
 

@@ -1,5 +1,8 @@
 package ru.mintroxiss.media_portal.common.exception;
 
+import java.util.Map;
+import java.util.Objects;
+import java.util.TreeMap;
 import org.hibernate.exception.ConstraintViolationException;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.HttpHeaders;
@@ -14,20 +17,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-import java.util.Map;
-import java.util.Objects;
-import java.util.TreeMap;
-
 @RestControllerAdvice
 class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @Override
     protected @Nullable ResponseEntity<Object> handleMethodArgumentNotValid(
-        MethodArgumentNotValidException exception,
-        HttpHeaders headers,
-        HttpStatusCode status,
-        WebRequest request
-    ) {
+            MethodArgumentNotValidException exception, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new TreeMap<>();
         for (FieldError error : exception.getBindingResult().getFieldErrors()) {
             String message = Objects.requireNonNullElse(error.getDefaultMessage(), "Invalid value");
@@ -48,9 +43,7 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ProblemDetail handleFailure(Exception exception) {
         if (isDuplicateEpisodeNumber(exception)) {
             return ProblemDetail.forStatusAndDetail(
-                HttpStatus.CONFLICT,
-                "Episode number already exists in this podcast"
-            );
+                    HttpStatus.CONFLICT, "Episode number already exists in this podcast");
         }
 
         logger.error("Ошибка при обработке запроса", exception);
@@ -60,7 +53,7 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     private static boolean isDuplicateEpisodeNumber(Exception exception) {
         for (@Nullable Throwable cause = exception; cause != null; cause = cause.getCause()) {
             if (cause instanceof ConstraintViolationException violation
-                && "uq_episode_podcast_number".equals(violation.getConstraintName())) {
+                    && "uq_episode_podcast_number".equals(violation.getConstraintName())) {
                 return true;
             }
         }

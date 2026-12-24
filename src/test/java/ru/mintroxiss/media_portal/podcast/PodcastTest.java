@@ -48,7 +48,6 @@ class PodcastTest {
     @Test
     @DisplayName("Список эпизодов защищён от прямого изменения")
     void episodeListIsUnmodifiable() {
-        assertThatThrownBy(() -> podcast.getEpisodes().add(episode))
-                .isInstanceOf(UnsupportedOperationException.class);
+        assertThatThrownBy(() -> podcast.getEpisodes().add(episode)).isInstanceOf(UnsupportedOperationException.class);
     }
 }

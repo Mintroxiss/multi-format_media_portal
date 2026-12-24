@@ -4,6 +4,5 @@ public final class VideoConstraints {
 
     public static final int URL_MAX_LENGTH = 2048;
 
-    private VideoConstraints() {
-    }
+    private VideoConstraints() {}
 }

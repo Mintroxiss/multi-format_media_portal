@@ -5,6 +5,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,11 +17,6 @@ import org.jspecify.annotations.Nullable;
 import ru.mintroxiss.media_portal.common.Content;
 import ru.mintroxiss.media_portal.podcast.episode.Episode;
 
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 @Entity
 @Table(name = "podcasts")
 @Getter
@@ -25,22 +24,17 @@ import java.util.List;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Podcast extends Content {
 
-    @OneToMany(
-        mappedBy = "podcast",
-        cascade = CascadeType.ALL,
-        orphanRemoval = true
-    )
+    @OneToMany(mappedBy = "podcast", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("number ASC")
     @Setter(AccessLevel.NONE)
     private List<Episode> episodes = new ArrayList<>();
 
     public Podcast(
-        @Nullable Long id,
-        String title,
-        String author,
-        @Nullable Instant createdAt,
-        @Nullable Instant publishedAt
-    ) {
+            @Nullable Long id,
+            String title,
+            String author,
+            @Nullable Instant createdAt,
+            @Nullable Instant publishedAt) {
         super(id, title, author, createdAt, publishedAt);
     }
 

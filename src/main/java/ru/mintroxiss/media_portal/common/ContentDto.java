@@ -1,14 +1,13 @@
 package ru.mintroxiss.media_portal.common;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.ToString;
 import org.jspecify.annotations.Nullable;
-
-import java.time.Instant;
 
 @Getter
 @RequiredArgsConstructor(access = AccessLevel.PROTECTED)
