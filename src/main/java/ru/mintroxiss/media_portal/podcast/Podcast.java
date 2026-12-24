@@ -9,8 +9,11 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import ru.mintroxiss.media_portal.common.entity.Content;
+import org.jspecify.annotations.Nullable;
+import ru.mintroxiss.media_portal.common.Content;
+import ru.mintroxiss.media_portal.podcast.episode.Episode;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -20,7 +23,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-class Podcast extends Content {
+public class Podcast extends Content {
 
     @OneToMany(
         mappedBy = "podcast",
@@ -30,6 +33,20 @@ class Podcast extends Content {
     @OrderBy("number ASC")
     @Setter(AccessLevel.NONE)
     private List<Episode> episodes = new ArrayList<>();
+
+    public Podcast(
+        @Nullable Long id,
+        String title,
+        String author,
+        @Nullable Instant createdAt,
+        @Nullable Instant publishedAt
+    ) {
+        super(id, title, author, createdAt, publishedAt);
+    }
+
+    public Podcast(String title, String author) {
+        super(title, author);
+    }
 
     public List<Episode> getEpisodes() {
         return Collections.unmodifiableList(episodes);

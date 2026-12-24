@@ -30,6 +30,7 @@ create table episodes (
     podcast_id       bigint not null,
     number           integer not null check (number > 0),
     title            varchar(255) not null,
+    created_at       timestamptz not null default current_timestamp,
     url              varchar(2048) not null,
     duration_seconds integer not null check (duration_seconds > 0),
 

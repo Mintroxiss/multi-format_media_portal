@@ -1,0 +1,75 @@
+package ru.mintroxiss.media_portal.podcast;
+
+import jakarta.validation.Valid;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.Nullable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import ru.mintroxiss.media_portal.podcast.dto.CreatePodcastRequest;
+import ru.mintroxiss.media_portal.podcast.dto.PodcastDto;
+import ru.mintroxiss.media_portal.podcast.dto.UpdatePodcastRequest;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/content/podcasts")
+@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
+class PodcastController {
+
+    private final PodcastService service;
+
+    @GetMapping("/{id}")
+    public ResponseEntity<PodcastDto> find(@PathVariable Long id) {
+        return ResponseEntity.of(service.findById(id));
+    }
+
+    @GetMapping
+    public List<PodcastDto> findAll(@RequestParam(required = false) @Nullable Boolean published) {
+        if (published == null) {
+            return service.findAll();
+        }
+
+        return published ?
+            service.findAllPublished() :
+            service.findAllUnpublished();
+    }
+
+    @PostMapping
+    public ResponseEntity<PodcastDto> create(@Valid @RequestBody CreatePodcastRequest request) {
+        PodcastDto dto = PodcastDto.of(request.title(), request.author());
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body(service.create(dto));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}")
+    public PodcastDto update(@PathVariable Long id, @Valid @RequestBody UpdatePodcastRequest request) {
+        return service.update(id, request);
+    }
+
+    @PatchMapping("/{id}/publish")
+    public PodcastDto publish(@PathVariable Long id) {
+        return service.publish(id);
+    }
+
+    @PatchMapping("/{id}/unpublish")
+    public PodcastDto unpublish(@PathVariable Long id) {
+        return service.unpublish(id);
+    }
+}

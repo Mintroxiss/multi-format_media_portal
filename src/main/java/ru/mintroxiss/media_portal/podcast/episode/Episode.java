@@ -1,4 +1,4 @@
-package ru.mintroxiss.media_portal.podcast;
+package ru.mintroxiss.media_portal.podcast.episode;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,6 +14,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
+import org.jspecify.annotations.Nullable;
+import ru.mintroxiss.media_portal.common.ContentConstraints;
+import ru.mintroxiss.media_portal.podcast.Podcast;
+import ru.mintroxiss.media_portal.podcast.episode.dto.EpisodeConstraints;
 
 import java.time.Instant;
 
@@ -22,20 +26,20 @@ import java.time.Instant;
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-class Episode {
+public class Episode {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter(AccessLevel.NONE)
-    private Long id;
+    private @Nullable Long id;
 
     @Column(nullable = false)
     private int number;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = ContentConstraints.TITLE_MAX_LENGTH)
     private String title;
 
-    @Column(nullable = false, length = 2048)
+    @Column(nullable = false, length = EpisodeConstraints.URL_MAX_LENGTH)
     private String url;
 
     @Column(nullable = false)
@@ -43,13 +47,12 @@ class Episode {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "podcast_id", nullable = false)
-    @Setter(AccessLevel.PACKAGE)
-    private Podcast podcast;
+    private @Nullable Podcast podcast;
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     @Setter(AccessLevel.NONE)
-    private Instant createdAt;
+    private @Nullable Instant createdAt;
 
     public Episode(int number, String title, String url, int durationSeconds) {
         this.number = number;
