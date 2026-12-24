@@ -86,6 +86,6 @@ class ArticleService implements ContentService<ArticleDto, UpdateArticleRequest>
     }
 
     private Article findArticle(Long id) {
-        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(id));
+        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Article", id));
     }
 }
