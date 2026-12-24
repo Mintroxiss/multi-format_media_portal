@@ -4,7 +4,7 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-final class VideoConstraints {
+public final class VideoConstraints {
 
     public static final int URL_MAX_LENGTH = 2048;
 }
