@@ -23,21 +23,24 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/content/podcasts/{podcastId}/episodes")
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
-class EpisodeController {
+class EpisodeController implements EpisodeApi {
 
     private final EpisodeService service;
 
+    @Override
     @GetMapping
     public List<EpisodeDto> findAll(@PathVariable Long podcastId) {
         return service.findAll(podcastId);
     }
 
+    @Override
     @GetMapping("/{episodeId}")
     public EpisodeDto find(@PathVariable Long podcastId, @PathVariable Long episodeId) {
         return service.findById(podcastId, episodeId)
             .orElseThrow(() -> new ResourceNotFoundException("Episode", episodeId));
     }
 
+    @Override
     @PostMapping
     public ResponseEntity<EpisodeDto> create(
         @PathVariable Long podcastId,
@@ -54,6 +57,7 @@ class EpisodeController {
             .body(service.create(podcastId, dto));
     }
 
+    @Override
     @PatchMapping("/{episodeId}")
     public EpisodeDto update(
         @PathVariable Long podcastId,
@@ -63,6 +67,7 @@ class EpisodeController {
         return service.update(podcastId, episodeId, request);
     }
 
+    @Override
     @DeleteMapping("/{episodeId}")
     public ResponseEntity<Void> delete(@PathVariable Long podcastId, @PathVariable Long episodeId) {
         service.delete(podcastId, episodeId);

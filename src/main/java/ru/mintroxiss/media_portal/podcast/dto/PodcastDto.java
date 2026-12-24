@@ -1,5 +1,6 @@
 package ru.mintroxiss.media_portal.podcast.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.Value;
@@ -8,6 +9,7 @@ import ru.mintroxiss.media_portal.common.ContentDto;
 
 import java.time.Instant;
 
+@Schema(description = "Подкаст без списка эпизодов")
 @Value
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)

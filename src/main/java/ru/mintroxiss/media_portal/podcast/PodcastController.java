@@ -25,16 +25,18 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/content/podcasts")
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
-class PodcastController {
+class PodcastController implements PodcastApi {
 
     private final PodcastService service;
 
+    @Override
     @GetMapping("/{id}")
     public PodcastDto find(@PathVariable Long id) {
         return service.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Podcast", id));
     }
 
+    @Override
     @GetMapping
     public List<PodcastDto> findAll(@RequestParam(required = false) @Nullable Boolean published) {
         if (published == null) {
@@ -46,6 +48,7 @@ class PodcastController {
             service.findAllUnpublished();
     }
 
+    @Override
     @PostMapping
     public ResponseEntity<PodcastDto> create(@Valid @RequestBody CreatePodcastRequest request) {
         PodcastDto dto = PodcastDto.of(request.title(), request.author());
@@ -54,22 +57,26 @@ class PodcastController {
             .body(service.create(dto));
     }
 
+    @Override
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
 
+    @Override
     @PatchMapping("/{id}")
     public PodcastDto update(@PathVariable Long id, @Valid @RequestBody UpdatePodcastRequest request) {
         return service.update(id, request);
     }
 
+    @Override
     @PatchMapping("/{id}/publish")
     public PodcastDto publish(@PathVariable Long id) {
         return service.publish(id);
     }
 
+    @Override
     @PatchMapping("/{id}/unpublish")
     public PodcastDto unpublish(@PathVariable Long id) {
         return service.unpublish(id);

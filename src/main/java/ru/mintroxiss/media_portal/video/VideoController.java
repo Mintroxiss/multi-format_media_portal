@@ -25,16 +25,18 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/content/videos")
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
-class VideoController {
+class VideoController implements VideoApi {
 
     private final VideoService service;
 
+    @Override
     @GetMapping("/{id}")
     public VideoDto find(@PathVariable Long id) {
         return service.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Video", id));
     }
 
+    @Override
     @GetMapping
     public List<VideoDto> findAll(@RequestParam(required = false) @Nullable Boolean published) {
         if (published == null) {
@@ -45,6 +47,7 @@ class VideoController {
             service.findAllUnpublished();
     }
 
+    @Override
     @PostMapping
     public ResponseEntity<VideoDto> create(@Valid @RequestBody CreateVideoRequest request) {
         VideoDto dto = VideoDto.of(request.title(), request.author(), request.url(), request.durationSeconds());
@@ -52,22 +55,26 @@ class VideoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
+    @Override
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
 
+    @Override
     @PatchMapping("/{id}")
     public VideoDto update(@PathVariable Long id, @Valid @RequestBody UpdateVideoRequest request) {
         return service.update(id, request);
     }
 
+    @Override
     @PatchMapping("/{id}/publish")
     public VideoDto publish(@PathVariable Long id) {
         return service.publish(id);
     }
 
+    @Override
     @PatchMapping("/{id}/unpublish")
     public VideoDto unpublish(@PathVariable Long id) {
         return service.unpublish(id);

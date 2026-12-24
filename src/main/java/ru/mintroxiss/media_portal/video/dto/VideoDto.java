@@ -1,5 +1,6 @@
 package ru.mintroxiss.media_portal.video.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.Value;
@@ -8,13 +9,16 @@ import ru.mintroxiss.media_portal.common.ContentDto;
 
 import java.time.Instant;
 
+@Schema(description = "Видео")
 @Value
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class VideoDto extends ContentDto {
 
+    @Schema(description = "URL видео", format = "uri", example = "https://example.com/videos/jvm.mp4")
     private String url;
 
+    @Schema(description = "Длительность в секундах", example = "900")
     private int durationSeconds;
 
     public VideoDto(

@@ -1,5 +1,6 @@
 package ru.mintroxiss.media_portal.article.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.Value;
@@ -8,11 +9,13 @@ import ru.mintroxiss.media_portal.common.ContentDto;
 
 import java.time.Instant;
 
+@Schema(description = "Статья")
 @Value
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class ArticleDto extends ContentDto {
 
+    @Schema(example = "Виртуальная машина Java загружает классы и выполняет байткод.")
     String text;
 
     public ArticleDto(
