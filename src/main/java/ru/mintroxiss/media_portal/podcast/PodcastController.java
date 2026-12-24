@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import ru.mintroxiss.media_portal.common.exception.ResourceNotFoundException;
 import ru.mintroxiss.media_portal.podcast.dto.CreatePodcastRequest;
 import ru.mintroxiss.media_portal.podcast.dto.PodcastDto;
 import ru.mintroxiss.media_portal.podcast.dto.UpdatePodcastRequest;
@@ -29,8 +30,9 @@ class PodcastController {
     private final PodcastService service;
 
     @GetMapping("/{id}")
-    public ResponseEntity<PodcastDto> find(@PathVariable Long id) {
-        return ResponseEntity.of(service.findById(id));
+    public PodcastDto find(@PathVariable Long id) {
+        return service.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Podcast", id));
     }
 
     @GetMapping

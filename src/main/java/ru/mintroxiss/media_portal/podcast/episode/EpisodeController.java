@@ -3,12 +3,9 @@ package ru.mintroxiss.media_portal.podcast.episode;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import ru.mintroxiss.media_portal.common.exception.ResourceNotFoundException;
 import ru.mintroxiss.media_portal.podcast.episode.dto.CreateEpisodeRequest;
 import ru.mintroxiss.media_portal.podcast.episode.dto.EpisodeDto;
 import ru.mintroxiss.media_portal.podcast.episode.dto.UpdateEpisodeRequest;
@@ -35,8 +33,9 @@ class EpisodeController {
     }
 
     @GetMapping("/{episodeId}")
-    public ResponseEntity<EpisodeDto> find(@PathVariable Long podcastId, @PathVariable Long episodeId) {
-        return ResponseEntity.of(service.findById(podcastId, episodeId));
+    public EpisodeDto find(@PathVariable Long podcastId, @PathVariable Long episodeId) {
+        return service.findById(podcastId, episodeId)
+            .orElseThrow(() -> new ResourceNotFoundException("Episode", episodeId));
     }
 
     @PostMapping
@@ -68,17 +67,5 @@ class EpisodeController {
     public ResponseEntity<Void> delete(@PathVariable Long podcastId, @PathVariable Long episodeId) {
         service.delete(podcastId, episodeId);
         return ResponseEntity.noContent().build();
-    }
-
-    @ExceptionHandler(ConstraintViolationException.class)
-    public ProblemDetail handleDuplicateNumber(ConstraintViolationException exception) {
-        if (!"uq_episode_podcast_number".equals(exception.getConstraintName())) {
-            throw exception;
-        }
-
-        return ProblemDetail.forStatusAndDetail(
-            HttpStatus.CONFLICT,
-            "Episode number already exists in this podcast"
-        );
     }
 }

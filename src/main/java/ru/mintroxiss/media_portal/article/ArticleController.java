@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import ru.mintroxiss.media_portal.article.dto.ArticleDto;
 import ru.mintroxiss.media_portal.article.dto.CreateArticleRequest;
 import ru.mintroxiss.media_portal.article.dto.UpdateArticleRequest;
+import ru.mintroxiss.media_portal.common.exception.ResourceNotFoundException;
 
 import java.util.List;
 
@@ -29,8 +30,9 @@ class ArticleController {
     private final ArticleService service;
 
     @GetMapping("/{id}")
-    public ResponseEntity<ArticleDto> find(@PathVariable Long id) {
-        return ResponseEntity.of(service.findById(id));
+    public ArticleDto find(@PathVariable Long id) {
+        return service.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Article", id));
     }
 
     @GetMapping

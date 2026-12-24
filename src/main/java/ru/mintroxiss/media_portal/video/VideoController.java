@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import ru.mintroxiss.media_portal.common.exception.ResourceNotFoundException;
 import ru.mintroxiss.media_portal.video.dto.CreateVideoRequest;
 import ru.mintroxiss.media_portal.video.dto.UpdateVideoRequest;
 import ru.mintroxiss.media_portal.video.dto.VideoDto;
@@ -29,8 +30,9 @@ class VideoController {
     private final VideoService service;
 
     @GetMapping("/{id}")
-    public ResponseEntity<VideoDto> find(@PathVariable Long id) {
-        return ResponseEntity.of(service.findById(id));
+    public VideoDto find(@PathVariable Long id) {
+        return service.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Video", id));
     }
 
     @GetMapping
